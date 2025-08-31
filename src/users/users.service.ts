@@ -37,6 +37,13 @@ export class UsersService {
 
     // 创建用户
     const user = this.userRepository.create(createUserDto);
+
+    // 如果是第一个用户，设置为管理员
+    const userCount = await this.userRepository.count();
+    if (userCount === 0) {
+      user.role = UserRole.ADMIN;
+    }
+
     return await this.userRepository.save(user);
   }
 
