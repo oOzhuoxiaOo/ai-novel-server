@@ -1,0 +1,86 @@
+### 用户管理模块API测试
+
+### 1. 用户注册
+POST http://localhost:3000/api/auth/register
+Content-Type: application/json
+
+{
+  "username": "xiana",
+  "email": "xiana@example.com",
+  "password": "888888",
+  "nickname": "测试用户",
+  "bio": "这是一个测试用户"
+}
+
+### 2. 用户登录
+POST http://localhost:3000/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "xiana",
+  "password": "888888"
+}
+
+### 3. 获取用户资料
+GET http://localhost:3000/api/users/profile
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJmZWZmN2I2MS1mMDdkLTQ0NDUtOTYzNC00M2RmNTVlODk0MmQiLCJ1c2VybmFtZSI6InhpYW5hIiwicm9sZSI6InVzZXIiLCJpYXQiOjE3NTY0MDE1MDAsImV4cCI6MTc1NzAwNjMwMH0.BCcZC3-fqfBNkq2AMzWIMLmhrXdtHrJo5DuP4y8SsyI
+
+### 4. 更新用户资料
+PATCH http://localhost:3000/api/users/profile
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI4ZDYyYjRiMy00NGU1LTRkOWYtYmIxNy0zYmFmNTc0YTE0ZDEiLCJ1c2VybmFtZSI6InRlc3R1c2VyIiwicm9sZSI6InVzZXIiLCJpYXQiOjE3NTY0MDExOTYsImV4cCI6MTc1NzAwNTk5Nn0.qHTsg4P-abCJXwG4wypiRaVX4oPTapKBR2VJrsI3AjY
+Content-Type: application/json
+
+{
+  "nickname": "新昵称",
+  "bio": "新的个人简介"
+}
+
+### 5. Token刷新
+POST http://localhost:3000/api/auth/refresh
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI4ZDYyYjRiMy00NGU1LTRkOWYtYmIxNy0zYmFmNTc0YTE0ZDEiLCJ1c2VybmFtZSI6InRlc3R1c2VyIiwicm9sZSI6InVzZXIiLCJpYXQiOjE3NTY0MDExOTYsImV4cCI6MTc1NzAwNTk5Nn0.qHTsg4P-abCJXwG4wypiRaVX4oPTapKBR2VJrsI3AjY
+
+### 6. 用户登出
+POST http://localhost:3000/api/auth/logout
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI4ZDYyYjRiMy00NGU1LTRkOWYtYmIxNy0zYmFmNTc0YTE0ZDEiLCJ1c2VybmFtZSI6InRlc3R1c2VyIiwicm9sZSI6InVzZXIiLCJpYXQiOjE3NTY0MDEyNTMsImV4cCI6MTc1NzAwNjA1M30.lkTLkhabGQQXZ3Qe6C_xitPdIfXrFUzIwcRK49CinI8
+
+### 7. 创建管理员用户（需要手动在数据库中设置）
+POST http://localhost:3000/api/auth/register
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "email": "admin@example.com",
+  "password": "888888",
+  "nickname": "管理员",
+  "bio": "系统管理员"
+}
+
+### 8. 获取所有用户（需要管理员权限）
+GET http://localhost:3000/api/users?page=1&limit=10
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJmZWZmN2I2MS1mMDdkLTQ0NDUtOTYzNC00M2RmNTVlODk0MmQiLCJ1c2VybmFtZSI6InhpYW5hIiwicm9sZSI6InVzZXIiLCJpYXQiOjE3NTY0MDE1MDAsImV4cCI6MTc1NzAwNjMwMH0.BCcZC3-fqfBNkq2AMzWIMLmhrXdtHrJo5DuP4y8SsyI
+
+### 9. 获取用户统计（需要管理员权限）
+GET http://localhost:3000/api/users/stats
+Authorization: Bearer {{admin_token}}
+
+### 10. 修改用户角色（需要管理员权限）
+PATCH http://localhost:3000/api/users/{{user_id}}/role
+Authorization: Bearer {{admin_token}}
+Content-Type: application/json
+
+{
+  "role": "vip"
+}
+
+### 11. 修改用户状态（需要管理员权限）
+PATCH http://localhost:3000/api/users/{{user_id}}/status
+Authorization: Bearer {{admin_token}}
+Content-Type: application/json
+
+{
+  "status": "banned"
+}
+
+### 12. 删除用户（需要管理员权限）
+DELETE http://localhost:3000/api/users/{{user_id}}
+Authorization: Bearer {{admin_token}}
